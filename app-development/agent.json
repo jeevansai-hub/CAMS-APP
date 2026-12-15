@@ -1,0 +1,29 @@
+{
+  "name": "intelligent-academic-attendance-platform",
+  "type": "production-modular-monolith",
+  "status": "foundation",
+  "languagePolicy": {
+    "clients": "JavaScript and JSX",
+    "backend": "Rust",
+    "database": "PostgreSQL SQL"
+  },
+  "architecture": {
+    "mobile": "React Native with New Architecture",
+    "web": "React",
+    "backend": "Rust Axum modular monolith",
+    "database": "PostgreSQL authoritative store",
+    "cache": "Optional disposable Redis cache",
+    "contracts": "Versioned REST and OpenAPI"
+  },
+  "sourceRoots": ["apps", "services", "database", "contracts", "packages", "infrastructure", "docs", "scripts"],
+  "protectedBoundaries": ["no student accounts", "no biometrics", "no unapproved ECAP writes", "no real personal data", "no client database access"],
+  "commands": {
+    "format": "make format",
+    "lint": "make lint",
+    "test": "make test",
+    "validate": "make validate",
+    "dev": "docker compose up"
+  },
+  "definitionOfDone": ["requirements linked", "authorization tested", "security reviewed", "privacy reviewed", "tests passing", "documentation updated", "rollback documented"],
+  "forbiddenFeatures": ["student login", "facial recognition", "biometric identification", "automatic individual absence decisions", "offline approval", "unapproved ECAP writes"]
+}
